@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b0b0b" />
+  <meta name="description" content="CHRONOS Aeternum Tourbillon. Рассмотрите калибр CH–01 в трёх измерениях, загляните за стол часовщика и создайте своё гильоше." />
+  <title>CHRONOS — Aeternum Tourbillon</title>
+  <link rel="icon" type="image/svg+xml" href="./chronos.svg">
+  <link rel="stylesheet" href="./src/style.css">
+  <link rel="stylesheet" href="./src/atelier.css">
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" class="defs" aria-hidden="true">
+    <symbol id="monogram" viewBox="0 0 32 32">
+      <path d="M3 2H29L19 13V19L29 30H3L13 19V13ZM8 2L16 11L24 2M8 30L16 21L24 30"/>
+    </symbol>
+    <symbol id="cross" viewBox="0 0 24 24"><path d="M4 4l16 16M20 4L4 20"/></symbol>
+    <symbol id="arrow" viewBox="0 0 32 32"><path d="M3 16h25M19 7l9 9-9 9"/></symbol>
+    <symbol id="save" viewBox="0 0 26 26"><path d="M13 2v15M7 11l6 6 6-6M3 17v6h20v-6"/></symbol>
+    <symbol id="cube" viewBox="0 0 28 28">
+      <path d="M14 2 25 8v12l-11 6-11-6V8ZM3 8l11 6 11-6M14 14v12"/>
+      <path d="M14 2v12m-11 6 11-6 11 6" stroke-dasharray="1 2" opacity=".6"/>
+    </symbol>
+  </svg>
+  <main>
+  <div id="prologue">
+  <div id="stage">
+    <canvas id="atmosphere" aria-hidden="true"></canvas>
+    <canvas id="watch" role="img" aria-label="Наручные часы Aeternum с золотым корпусом и открытым турбийоном"></canvas>
+    <div class="shade"></div>
+    <header class="mast">
+      <button class="brand" data-go="0" aria-label="CHRONOS, в начало">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><use href="#monogram"/></svg>
+        CHRONOS
+      </button>
+      <div class="tools">
+        <button class="sound micro" aria-pressed="false" aria-label="Звук механизма">
+          <span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+          <span>Звук <b>выкл</b></span>
+        </button>
+        <span class="divider"></span>
+        <button class="menu-trigger micro" aria-controls="menu" aria-expanded="false">
+          Меню <span class="hamburger" aria-hidden="true"></span>
+        </button>
+      </div>
+    </header>
+    <div id="story">
+      <section class="chapter hero is-active">
+        <p class="eyebrow micro" lang="fr">Haute Horlogerie</p>
+        <h1 lang="fr"><span>Aeternum</span><em>Tourbillon</em></h1>
+        <button class="action inspect-trigger micro"><span class="round"><svg aria-hidden="true"><use href="#cube"/></svg></span><span>Смотреть в 3D</span></button>
+      </section>
+      <section class="chapter" inert>
+        <p class="eyebrow micro">Конструкция</p>
+        <h2>Архитектура<br><em>корпуса</em></h2>
+        <p class="copy">Два сапфировых стекла защищают механизм. Ступенчатый безель обрамляет циферблат с тонким гильоше.</p>
+        <button class="action inspect-trigger micro"><span class="round"><svg aria-hidden="true"><use href="#cube"/></svg></span><span>Разобрать в 3D</span></button>
+      </section>
+      <section class="chapter" inert>
+        <p class="eyebrow micro">Ручной завод</p>
+        <h2>Калибр<br><em>CH–01</em></h2>
+        <p class="copy">Пружина в барабане медленно раскручивается. Зубчатые колёса передают её энергию спусковому механизму.</p>
+        <button class="action detail-trigger micro"><span class="round plus"></span><span>Характеристики</span></button>
+      </section>
+      <section class="chapter" inert>
+        <p class="eyebrow micro">Один оборот в минуту</p>
+        <h2>Турбийон</h2>
+        <p class="copy">Под трёхлучевым мостом колеблется баланс. Вместе со спиралью и спусковым колесом он вращается в каретке турбийона.</p>
+        <button class="action sound-focus micro"><span class="round"><span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></span><span>Слушать ход</span></button>
+      </section>
+      <section class="chapter finish" inert>
+        <p class="eyebrow micro">Отделка корпуса</p>
+        <h2 lang="fr">Aeternum<br><em>Tourbillon</em></h2>
+        <div class="swatches" role="group" aria-label="Материал корпуса">
+          <button aria-label="Жёлтое золото" aria-pressed="true" data-metal="0"></button>
+          <button aria-label="Розовое золото" aria-pressed="false" data-metal="1"></button>
+          <button aria-label="Платина" aria-pressed="false" data-metal="2"></button>
+          <span class="metal-name"></span>
+        </div>
+        <button class="action detail-trigger micro"><span class="round plus"></span><span>Характеристики</span></button>
+      </section>
+    </div>
+    <footer>
+      <button class="next micro" aria-label="Перейти к следующей главе">
+        <span class="down"><svg viewBox="0 0 20 28" aria-hidden="true"><path d="M10 1v24M3 18l7 7 7-7"/></svg></span>
+        <span>Листайте вниз</span>
+      </button>
+      <nav class="progress" aria-label="Главы">
+        <span id="current">01</span>
+        <div class="rail">
+          <button data-go="0" aria-label="Модель"></button>
+          <button data-go="1" aria-label="Конструкция"></button>
+          <button data-go="2" aria-label="Калибр"></button>
+          <button data-go="3" aria-label="Турбийон"></button>
+          <button data-go="4" aria-label="Отделка"></button>
+        </div>
+        <span>05</span>
+      </nav>
+    </footer>
+    <div class="loader" aria-hidden="true"><svg viewBox="0 0 32 32"><use href="#monogram"/></svg></div>
+  </div>
+  </div>
+
+  <div id="journal">
+    <div class="journal-bar">
+      <button class="brand" data-go="0" aria-label="CHRONOS, в начало">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><use href="#monogram"/></svg>CHRONOS
+      </button>
+      <nav class="journal-links micro" aria-label="Дом CHRONOS">
+        <a href="#atelier">Мастерская</a>
+        <a href="#guilloche">Ваш узор</a>
+        <a href="#geneva">Время</a>
+      </nav>
+      <div class="tools">
+        <button class="sound micro" aria-pressed="false" aria-label="Звук механизма">
+          <span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+        </button>
+        <button class="menu-trigger micro" aria-controls="menu" aria-expanded="false">Меню <span class="hamburger" aria-hidden="true"></span></button>
+      </div>
+    </div>
+
+    <section id="atelier" class="journal-section" aria-labelledby="studio-title">
+      <div class="album-head">
+        <h2 id="studio-title">Руки <em>мастера</em></h2>
+        <div class="turn-page">
+          <span class="folio"><span id="photo-index">01</span><span aria-hidden="true"></span>03</span>
+          <button id="photo-prev" aria-label="Предыдущий кадр"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+          <button id="photo-next" aria-label="Следующий кадр"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+        </div>
+      </div>
+      <figure class="album" aria-roledescription="Галерея" aria-label="Работа часовщика">
+        <div id="photo" tabindex="0" role="group" aria-label="Фотографии мастерской. Для смены кадра используйте стрелки влево и вправо.">
+          <img src="./atelier/loupe.jpg" loading="lazy" decoding="async" width="1774" height="887" alt="Часовщик за сборкой механизма под лупой" draggable="false" class="on">
+          <img src="./atelier/assembly.jpg" loading="lazy" decoding="async" width="1774" height="887" alt="Рубиновая опора на кончике пинцета" draggable="false" aria-hidden="true">
+          <img src="./atelier/cut.jpg" loading="lazy" decoding="async" width="1774" height="887" alt="Резец снимает тонкую стружку с золотой поверхности" draggable="false" aria-hidden="true">
+          <div class="lens" aria-hidden="true"></div>
+          <button id="magnifier" class="micro" aria-pressed="false">
+            <svg aria-hidden="true" viewBox="0 0 26 26"><circle cx="11" cy="11" r="8.3"/><path d="m17 17 6 6M7 11h8"/><path class="vertical" d="M11 7v8"/></svg>
+            <span>Рассмотреть</span>
+          </button>
+        </div>
+        <figcaption aria-live="polite" aria-atomic="true">
+          <h3 id="photo-title">Ручная сборка</h3>
+          <p id="photo-copy">Одно движение пинцета — и ось колеса встаёт на место. Прежде чем закрепить мост, мастер проверяет, свободно ли вращается каждое колесо.</p>
+          <div class="thumbnails" role="group" aria-label="Выбрать кадр">
+            <button aria-label="Ручная сборка" aria-pressed="true"><img src="./atelier/loupe.jpg" loading="lazy" alt=""></button>
+            <button aria-label="Установка камней" aria-pressed="false"><img src="./atelier/assembly.jpg" loading="lazy" alt=""></button>
+            <button aria-label="Гильоширование" aria-pressed="false"><img src="./atelier/cut.jpg" loading="lazy" alt=""></button>
+          </div>
+        </figcaption>
+      </figure>
+    </section>
+
+    <section id="guilloche" class="journal-section" aria-labelledby="engraving-title">
+      <div class="engraving">
+        <div class="engraving-title">
+          <p class="eyebrow micro">Ателье гильоше</p>
+          <h2 id="engraving-title">Ваш <em>узор</em></h2>
+          <p class="craft-copy">Резец проходит по металлу сотни раз. Каждый сдвиг линии меняет рисунок. Подберите ритм и оставьте в центре свои инициалы.</p>
+        </div>
+        <div class="worktop">
+          <div class="engraver">
+            <canvas id="medallion" width="1200" height="1200" role="img" aria-label="Узор гильоше с вашей монограммой"></canvas>
+          </div>
+          <div class="under-dial">
+            <button id="shuffle" class="micro" aria-label="Создать случайный узор">
+              <svg aria-hidden="true" viewBox="0 0 26 26"><path d="M3 6h2c7 0 7 14 15 14h3m-4-4 4 4-4 4M3 20h2c2 0 3.6-1.8 5.4-4.4M15 9c1.7-2.1 3-3 5-3h3m-4-4 4 4-4 4"/></svg>
+              Случайный узор
+            </button>
+            <div class="swatches" role="group" aria-label="Металл гильоше и корпуса">
+              <button aria-label="Жёлтое золото" aria-pressed="true" data-metal="0"></button>
+              <button aria-label="Розовое золото" aria-pressed="false" data-metal="1"></button>
+              <button aria-label="Платина" aria-pressed="false" data-metal="2"></button>
+            </div>
+          </div>
+        </div>
+        <div class="engraving-controls">
+          <div class="motifs" role="group" aria-label="Мотив гильоше">
+            <button data-motif="0" aria-pressed="true">Розетка</button>
+            <button data-motif="1" aria-pressed="false">Волна</button>
+            <button data-motif="2" aria-pressed="false">Лучи</button>
+          </div>
+          <div class="setting">
+            <label for="density">Число повторов</label>
+            <output for="density">16</output>
+            <input type="range" aria-label="Число повторов" id="density" min="6" max="36" value="16">
+          </div>
+          <div class="setting">
+            <label for="twist">Закрутка</label>
+            <output for="twist">18°</output>
+            <input type="range" aria-label="Закрутка" id="twist" min="-90" max="90" value="18">
+          </div>
+          <div class="signing">
+            <label for="initials">Инициалы</label>
+            <input id="initials" type="text" spellcheck="false" autocomplete="off" autocapitalize="characters" maxlength="3" aria-label="Инициалы, до трёх букв" placeholder="АБВ">
+          </div>
+          <button class="action micro" id="wallpaper-open"><span class="round"><svg aria-hidden="true"><use href="#save"/></svg></span>Сохранить обои</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="clock-slot">
+      <section id="geneva" class="journal-section" aria-label="Мировое время">
+        <img class="lake" src="./atelier/lac.jpg" width="1774" height="887" alt="Альпы над Женевским озером" loading="lazy" decoding="async">
+        <div class="clock-face">
+          <div class="clock-place micro"><span id="city">Женева</span><span id="zone"></span></div>
+          <time id="hours" aria-live="off"><span>00</span><i></i><span>00</span><sup>00</sup></time>
+          <div class="date" id="date"></div>
+        </div>
+        <div class="clock-tools">
+          <div role="group" class="zones" aria-label="Часовой пояс">
+            <button data-city="geneva" class="micro" aria-pressed="true">Женева</button>
+            <button data-city="local" class="micro" aria-pressed="false">Моё время</button>
+          </div>
+          <button class="screen micro" aria-label="Открыть часы на весь экран" aria-pressed="false">
+            <svg viewBox="0 0 28 28" aria-hidden="true"><path d="M3 11V3h8m6 0h8v8m0 6v8h-8m-6 0H3v-8"/></svg>
+          </button>
+        </div>
+      </section>
+    </div>
+  </div>
+  </main>
+  <div role="contentinfo" id="colophon">
+    <div class="signature" aria-label="CHRONOS"><span aria-hidden="true">Chronos</span></div>
+    <div class="foot-row micro">
+      <div><svg aria-hidden="true"><use href="#monogram"/></svg>© CHRONOS <span id="year"></span></div>
+      <button data-go="0" class="micro">В начало<svg aria-hidden="true"><use href="#arrow"/></svg></button>
+    </div>
+  </div>
+
+  <dialog id="wallpaper" aria-label="Обои CHRONOS">
+    <div class="dialog-top">
+      <span class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#monogram"/></svg>CHRONOS</span>
+      <button class="close micro">Закрыть <svg aria-hidden="true"><use href="#cross"/></svg></button>
+    </div>
+    <div class="paper-preview"><canvas id="proof" width="576" height="1024" role="img" aria-label="Предпросмотр обоев"></canvas></div>
+    <div class="paper-options">
+      <div class="formats" role="group" aria-label="Формат обоев">
+        <button data-format="phone" aria-pressed="true">Телефон</button>
+        <button data-format="desktop" aria-pressed="false">Компьютер</button>
+      </div>
+      <span id="pixels" class="micro" aria-live="polite"></span>
+      <button id="download" class="micro"><svg aria-hidden="true"><use href="#save"/></svg>Скачать PNG</button>
+    </div>
+  </dialog>
+  <dialog id="menu" aria-label="Меню">
+    <div class="dialog-top">
+      <span class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#monogram"/></svg>CHRONOS</span>
+      <button class="close micro">Закрыть <svg aria-hidden="true"><use href="#cross"/></svg></button>
+    </div>
+    <nav class="chapters" aria-label="Разделы">
+      <button data-go="0"><span>01</span> Aeternum</button>
+      <button data-go="1"><span>02</span> Конструкция</button>
+      <button data-go="2"><span>03</span> Калибр CH–01</button>
+      <button data-go="3"><span>04</span> Турбийон</button>
+      <button data-go="4"><span>05</span> Отделка</button>
+    </nav>
+    <nav class="more" aria-label="Из мастерской">
+      <a href="#atelier">Мастерская</a>
+      <a href="#guilloche">Ваш узор</a>
+      <a href="#geneva">Время</a>
+    </nav>
+    <div class="menu-foot">
+      <button class="detail-trigger micro">Характеристики</button>
+      <button class="inspect-trigger micro"><svg aria-hidden="true"><use href="#cube"/></svg> Смотреть в 3D</button>
+    </div>
+  </dialog>
+  <dialog id="details" aria-label="Характеристики">
+    <div class="dialog-top"><span class="micro">Характеристики</span><button class="close micro" aria-label="Закрыть"><svg aria-hidden="true"><use href="#cross"/></svg></button></div>
+    <h2>Aeternum <em>Tourbillon</em></h2>
+    <dl>
+      <div><dt>Калибр</dt><dd>CH–01, ручной завод</dd></div>
+      <div><dt>Механизм</dt><dd>Минутный турбийон</dd></div>
+      <div><dt>Частота баланса</dt><dd>18 000 пк/ч · 2,5 Гц</dd></div>
+      <div><dt>Запас хода</dt><dd>72 часа</dd></div>
+      <div><dt>Корпус</dt><dd class="metal-name"></dd></div>
+      <div><dt>Диаметр</dt><dd>41 мм</dd></div>
+      <div><dt>Стекло</dt><dd>Сапфировое</dd></div>
+      <div><dt>Ремешок</dt><dd>Кожа аллигатора</dd></div>
+    </dl>
+    <button class="action inspect-trigger micro"><span class="round"><svg aria-hidden="true"><use href="#cube"/></svg></span><span>Смотреть в 3D</span></button>
+  </dialog>
+  <dialog id="viewer" aria-label="Осмотр часов в 3D">
+    <div class="dialog-top">
+      <span class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#monogram"/></svg>CHRONOS</span>
+      <button class="close micro">Закрыть <svg aria-hidden="true"><use href="#cross"/></svg></button>
+    </div>
+    <div id="orbit" tabindex="0" role="application" aria-label="Вращайте модель мышью или стрелками. Для масштаба используйте колесо или кнопки плюс и минус."></div>
+    <div class="viewer-tools">
+      <button id="closer" aria-label="Приблизить" class="round plus"></button>
+      <button id="farther" aria-label="Отдалить" class="round minus"></button>
+      <button id="reset" class="round" aria-label="Исходный ракурс"><svg viewBox="0 0 24 24"><path d="M5 8a8 8 0 1 1-.9 6M5 3v5h5"/></svg></button>
+    </div>
+    <div class="viewer-foot">
+      <button id="assemble" class="micro">Собрать</button>
+      <input type="range" min="0" max="100" value="0" aria-label="Степень разборки">
+      <button id="explode" class="micro">Разобрать</button>
+    </div>
+    <p class="hint micro">Перетаскивайте для вращения</p>
+  </dialog>
+  <noscript>Для просмотра трёхмерной модели CHRONOS включите JavaScript.</noscript>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
